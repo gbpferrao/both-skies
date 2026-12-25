@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Both Skies</title><link rel="stylesheet" href="index.css"></head>
+<body>
+<aside>
+<div class="top"><h1>Both Skies</h1><input id="search" type="search" placeholder="Find a character or scene" aria-label="Find a character or scene"></div>
+<div id="list"></div>
+</aside>
+<main id="view"></main>
+<div id="cast" data-embedded hidden></div>
+
+<template id="sceneView"><div class="scene">
+<header><h2 id="title"></h2><small id="place"></small></header>
+<div id="screen"><div id="status">Preparing the scene…</div></div>
+<div class="row"><button id="play">Pause</button><input type="range" id="seek" aria-label="Frame" min="0" max="191" value="0"><output id="time"></output><select id="mode" aria-label="Camera"></select><button id="full">Fullscreen</button><button id="export" title="Render the whole scene with this camera and these settings">Export MP4</button></div>
+<section class="finish" aria-label="Vignette"><small>Vignette</small><label>Intensity <input id="vigIntensity" type="range" min="0" max="100" step="0.1" data-unit="%"></label><output id="vigIntensityValue" for="vigIntensity"></output><label title="How far the shading reaches inward">Coverage <input id="vigCoverage" type="range" min="0" max="100" data-unit="%"></label><output id="vigCoverageValue" for="vigCoverage"></output></section>
+<section class="finish" id="legDepth" hidden><small>Hip depth</small><label>Near leg toward camera <input id="nearDepth" type="range" min="0" max="18" value="7" data-unit="&deg;"></label><output id="nearDepthValue" for="nearDepth"></output><label>Far leg away <input id="farDepth" type="range" min="0" max="18" value="7" data-unit="&deg;"></label><output id="farDepthValue" for="farDepth"></output></section>
+<section class="finish" aria-label="Character strokes"><small>Strokes</small><label>Amplitude <input id="amplitude" type="range" min="0" max="300" step="5" value="230" data-unit="%"></label><output for="amplitude" id="amplitudeValue">230%</output><label title="Higher values create finer grain">Granularity <input id="granularity" type="range" min="25" max="250" step="5" value="70" data-unit="%"></label><output for="granularity" id="granularityValue">70%</output></section>
+<section class="finish" aria-label="Background and film grain"><small>Background</small><label title="Moves the scenery only">Amplitude <input id="bgAmplitude" type="range" min="0" max="5" step="0.05" value="0.2" data-unit=" px"></label><output for="bgAmplitude" id="bgAmplitudeValue">0.2 px</output><label title="Higher values create tighter waves">Granularity <input id="bgGranularity" type="range" min="0" max="6" step="0.05" value="3.35" data-unit="×"></label><output for="bgGranularity" id="bgGranularityValue">3.35×</output><label title="Covers the whole frame">Film grain <input id="grain" type="range" min="0" max="100" step="1" value="5" data-unit="%"></label><output for="grain" id="grainValue">5%</output><button id="resetFinish">Reset</button></section>
+</div></template>
+
+<template id="characterView"><div class="character">
+<header><h2 id="title"></h2><div class="row" id="views" role="group" aria-label="View"><button>Left</button><button>Front</button><button>Right</button><button>Back</button></div></header>
+<div class="row" id="clips" role="group" aria-label="Actions" hidden></div>
+<div id="paper"></div>
+<div id="caption" hidden></div>
+<div class="row"><button id="play">Pause</button><input class="solo" aria-label="Frame" type="range" id="time" min="0" value="0">
+<label class="solo"><input id="bind" type="checkbox"> A-pose</label>
+<label><input id="bones" type="checkbox"> Joints</label>
+<label><input id="outline" type="checkbox" checked> Outer strokes</label>
+<label><input id="folds" type="checkbox" checked> Weld seams</label>
+<a class="solo" id="svg" download>Save SVG</a></div>
+<section class="finish" aria-label="Stroke texture"><label><input id="textureOn" type="checkbox" checked> Stroke texture</label>
+<label>Amplitude <input id="amplitude" type="range" min="0" max="300" step="5" value="100"></label><output id="amplitudeValue">100%</output>
+<label title="Higher values create finer grain">Granularity <input id="granularity" type="range" min="25" max="250" step="5" value="100"></label><output id="granularityValue">100%</output>
+<button id="resetStroke">Reset</button></section>
+<section class="finish solo" id="texture" hidden><label>Torso texture <input type="range" min="-20" max="20" step="1" id="shift"></label><output id="offset"></output><button id="resetShift">Reset</button></section>
+</div></template>
+
+<script src="site.js"></script>
+</body></html>
