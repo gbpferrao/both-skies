@@ -55,6 +55,8 @@ output{white-space:nowrap;font-variant-numeric:tabular-nums}
 #screen:after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent var(--vignette-start,46%),rgba(25,21,32,var(--vignette-alpha,.251)))}
 #screen:fullscreen{width:100%;aspect-ratio:auto;display:grid;place-items:center;background:black}
 #screen:fullscreen canvas{width:min(100vw,calc(100vh*var(--aspect,2.15)));height:auto;aspect-ratio:var(--aspect,2.15)}
+#film{display:block;width:100%;background:black}
+.views{display:flex;gap:6px}
 #status{position:absolute;top:48%;width:100%;text-align:center}
 .character{max-width:1500px;margin:auto}
 #paper{background:#e9e4d8;border-radius:8px;margin-top:4px}
